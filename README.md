@@ -282,3 +282,29 @@ and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 <sub>AWS, Amazon Web Services, Trainium, Inferentia and Neuron are trademarks of Amazon.com, Inc. or its affiliates. The
 AWS logo appears here as published in AWS's Architecture Icons. TrnRT is an independent open-source project, not
 affiliated with or endorsed by Amazon Web Services.</sub>
+
+
+## Authentication
+
+trnrt API uses bearer tokens (JWT).
+
+### Obtain a token
+```bash
+curl -X POST https://trnrt.example.com/api/auth/login \
+  -d '{"email":"you@example.com","password":"xxx"}'
+# → {"accessToken":"...","refreshToken":"..."}
+```
+
+### Use a token
+```bash
+curl -H 'Authorization: Bearer $TOKEN' https://trnrt.example.com/api/v1/items
+```
+
+### Token Lifecycle
+| Token | TTL | Refreshable |
+|-------|-----|-------------|
+| Access | 15 min | No |
+| Refresh | 7 days | Yes (rotating) |
+
+### Scopes
+`read:items`, `write:items`, `admin:users`, `admin:system`
